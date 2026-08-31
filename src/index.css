@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===========================================================================
+   CallAug global foundation — exact tokens from CLAUDE.md §5 / design files.
+   =========================================================================== */
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+  }
+
+  body {
+    background: #ebe6d8; /* canvas */
+    color: #171410; /* ink */
+    font-family: 'Archivo', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Signature link colour */
+  a {
+    color: #f0400f;
+    text-decoration: none;
+  }
+  a:hover {
+    color: #c6320b;
+  }
+
+  ::selection {
+    background: #f0400f;
+    color: #fff;
+  }
+
+  /* Focus ring — outline:2.5px solid signal; offset 2px */
+  :focus-visible {
+    outline: 2.5px solid #f0400f;
+    outline-offset: 2px;
+  }
+
+  button {
+    font-family: inherit;
+  }
+}
+
+@layer components {
+  /* Archivo expanded (display) — width axis 125 */
+  .xw {
+    font-variation-settings: 'wdth' 125;
+  }
+  /* Archivo condensed — width axis 78 (occasional use per design system) */
+  .cw {
+    font-variation-settings: 'wdth' 78;
+  }
+
+  /* Shimmer gradient used by every skeleton (exact stops from the designs) */
+  .shimmer {
+    background: linear-gradient(90deg, #e3dccb 25%, #f1ecde 37%, #e3dccb 63%);
+    background-size: 400px 100%;
+    animation: shimmer 1.4s ease infinite;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Keyframes (exact, from the design files). Declared globally so the raw
+   `animation:` strings lifted verbatim from the designs work everywhere,
+   independent of Tailwind's utility purge.
+   --------------------------------------------------------------------------- */
+@keyframes floatIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes riseWide {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.85); }
+  55% { transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmer {
+  0% { background-position: -380px 0; }
+  100% { background-position: 380px 0; }
+}
+@keyframes ripple {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(28, 122, 82, 0.45); }
+  50% { box-shadow: 0 0 0 6px rgba(28, 122, 82, 0); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes growX {
+  from { transform: scaleX(0.18); }
+  to { transform: scaleX(1); }
+}
+@keyframes growY {
+  from { transform: scaleY(0.2); }
+  to { transform: scaleY(1); }
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-11px); }
+}
+@keyframes sweep {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(320%); }
+}
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes menuIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+@keyframes rippleSignal {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(240, 64, 15, 0.4); }
+  50% { box-shadow: 0 0 0 10px rgba(240, 64, 15, 0); }
+}
+@keyframes dash {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Global reduced-motion wrapper — required. Count-ups jump to final value in JS. */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
