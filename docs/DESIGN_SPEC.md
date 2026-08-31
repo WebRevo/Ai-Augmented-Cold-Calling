@@ -144,7 +144,6 @@ Dark top nav (Dashboard / Users / Campaigns). Utilitarian, dense, on-brand.
 No external image or logo assets — the brand mark is a CSS square (`#F0400F` with a small inset square) + the "CallAug" wordmark set in Archivo Expanded. Icons are unicode glyphs (▲ ■ ▼ ✦ ★ ✓ × ☰ ↻) and simple CSS shapes; no icon font is required, but you may substitute a matching set. All charts are CSS/SVG, no libraries required.
 
 ## Files
-- `CLAUDE.md` — orientation for the coding agent (read first).
 - `designs/CallAug Design System.dc.html` — tokens + component specimens + the signature reveal.
 - `designs/CallAug Landing.dc.html` — marketing page (14 sections).
 - `designs/CallAug Caller Flow.dc.html` — screens A–E.

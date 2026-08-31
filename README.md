@@ -20,7 +20,7 @@ summaries + sentiment + analytics after. Three roles: **caller**, **client**, **
 | Backend / DB | Supabase (PostgreSQL) |
 | Auth | Supabase Auth (email/password); roles via `profiles`; admin not self-signup |
 | Access control | Postgres Row-Level Security — real per-role policies on every table |
-| AI | Anthropic Claude via **one** Supabase Edge Function (Deno) holding the key server-side |
+| AI | A server-side LLM (Anthropic API) via **one** Supabase Edge Function (Deno); the key never reaches the browser |
 | Live transcription | Browser Web Speech API (mic → text only; **no audio stored**) |
 | Charts | Hand-built CSS/SVG — no chart library |
 
@@ -104,9 +104,6 @@ Reset the seed: `delete from auth.users where email like '%@callaug.demo';` then
 ## Documentation
 
 - `docs/DESIGN_SPEC.md` — full per-screen behavioural spec (the approved design handoff)
-- `docs/FIGURES.md` — every screen, its route, best seed login, and screenshot-readiness
-- `docs/EVALUATION.md` — the frozen 14-call ground-truth table + how to reproduce the AI evaluation
-- `CLAUDE.md` — the master build guide (tokens, scope, staged build order)
 
 ## Project layout
 
