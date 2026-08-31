@@ -1,11 +1,11 @@
 # CallAug
 
 A two-sided, AI-augmented marketplace connecting **freelance cold callers** with **businesses**
-that post calling campaigns. Every call is logged and read by AI — scripts before the call,
+that post calling campaigns. Every call is logged and read by AI - scripts before the call,
 summaries + sentiment + analytics after. Three roles: **caller**, **client**, **admin**.
 
 > MSc dissertation prototype (University of Leeds, Exploratory Software Engineering). A genuine,
-> working, honest prototype — deliberately scoped tight. Real telephony, audio recording, payments,
+> working, honest prototype - deliberately scoped tight. Real telephony, audio recording, payments,
 > and email are explicitly out of scope (see `docs/DESIGN_SPEC.md` → Future Work).
 
 ## Stack
