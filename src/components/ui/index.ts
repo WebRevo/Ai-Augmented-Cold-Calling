@@ -1,0 +1,18 @@
+// Shared UI primitives (Screen P / the Design System reference). Reuse these
+// everywhere — do not re-derive button/badge/card styling per screen.
+export { Button } from './Button'
+export type { ButtonProps } from './Button'
+export { Input, Textarea, Select, Field } from './Input'
+export { TagInput } from './TagInput'
+export { StatusBadge, CampaignStatusBadge, SentimentBadge } from './Badge'
+export type { StatusBadgeProps, SentimentBadgeProps } from './Badge'
+export { Card, LedgerGrid, LedgerCell } from './Card'
+export type { CardProps } from './Card'
+export { Table, Tr, Td } from './Table'
+export { SkeletonLine, SkeletonCard, SkeletonTable, SkeletonChart } from './Skeleton'
+export { EmptyState, ErrorState } from './States'
+export { ToastProvider, useToast } from './Toast'
+export type { ToastKind } from './Toast'
+export { ConfirmDialog } from './ConfirmDialog'
+export type { ConfirmDialogProps } from './ConfirmDialog'
+export { BrandMark } from './BrandMark'
